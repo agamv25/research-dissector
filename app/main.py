@@ -4,7 +4,7 @@ import fitz
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.db import insert_paper_chunks
-from app.embeddings import embed_texts
+from app.embeddings import _embed_texts
 
 app = FastAPI(
     title="Research Paper Analysis & Summarization Engine",
@@ -67,7 +67,7 @@ async def upload_pdf(file: UploadFile):
         docs = text_splitter.create_documents([combined_text])
         chunk_texts = [d.page_content for d in docs]
 
-        embeddings = embed_texts(chunk_texts)
+        embeddings = _embed_texts(chunk_texts)
         inserted_count = insert_paper_chunks(file.filename, chunk_texts, embeddings)
 
         return {
